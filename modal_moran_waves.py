@@ -121,9 +121,19 @@ def main(
     batch_size: int = BATCH_SIZE,
     wave_size: int = WAVE_SIZE,
     resume: bool = False,
+    only: str = "",
 ):
-    """Wave-based runner con checkpoints."""
+    """Wave-based runner con checkpoints.
+
+    --only "a,b,c": restringe la corrida a esos algos (p.ej. las 4
+    librerias regeneradas del erratum); el resto del flujo es identico.
+    """
     all_algos = ALGOS_CLEAN + ALGOS_NOISE
+    if only:
+        wanted = {x.strip() for x in only.split(",") if x.strip()}
+        unknown = wanted - set(all_algos)
+        assert not unknown, f"--only contiene algos desconocidos: {unknown}"
+        all_algos = [a for a in all_algos if a in wanted]
     n_batches_per_cond = total_iterations // batch_size
     assert n_batches_per_cond * batch_size == total_iterations
 
