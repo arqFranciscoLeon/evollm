@@ -414,7 +414,13 @@ def load_n500_results() -> dict:
     Devuelve dict indexado por (algo, 'AAACCCNNN') -> registro.
     """
     import json
-    files = sorted(RESULTS_DIR.glob("modal_waves_final_*.json"))
+    # Fuente explícita (la misma que reproduce_tables.py): los resultados del
+    # paper v2. Un glob por nombre elegía el archivo más reciente, que desde la
+    # Fase 2 es una regeneración china de 4 filas y dejaba la vista vacía.
+    authoritative = (PROJECT_ROOT / "phase3" / "evidence"
+                     / "modal_waves_final_20260613_122828_erratumv2.json")
+    files = ([authoritative] if authoritative.exists()
+             else sorted(RESULTS_DIR.glob("modal_waves_final_*.json")))
     if not files:
         return {}
     try:
@@ -1304,9 +1310,9 @@ with tab_paper:
     st.header("📄 Vista Paper — Resultados como en el artículo")
     st.markdown(
         "Réplica transparente de las **tablas y figuras del paper** a partir de "
-        "los resultados autoritativos **n=500** "
-        "(`modal_waves_final_*.json`). Cada número aquí es el mismo que aparece "
-        "en el manuscrito."
+        "los resultados autoritativos **n=500** del paper v2 "
+        "(`phase3/evidence/modal_waves_final_20260613_122828_erratumv2.json`). "
+        "Cada número aquí es el mismo que aparece en el manuscrito."
     )
 
     n500 = load_n500_results()

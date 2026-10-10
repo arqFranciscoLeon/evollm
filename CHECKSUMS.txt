@@ -1,34 +1,44 @@
-# CHECKSUMS — integrity manifest for the n=500 replication package
-# Generated: 2026-05-16 14:46:30 UTC
-# Verify on download:  python -c "see REPRODUCE.md Tier 0"
+# CHECKSUMS — integrity manifest for the n=500 replication package (Paper 1 v2)
+# Generated: 2026-10-10 16:26:16 UTC  (release v3.1; replaces the manifest of 2026-05-16)
+# Verify on download:  see REPRODUCE.md, Tier 0
+#
+# Hashes are taken over the files as stored in the repository and in the
+# release archive (LF line endings). The 2026-05-16 manifest had been computed
+# on a Windows working copy with CRLF line endings and did not verify against
+# the archive. It also listed the four truncated Gemini 3.1 Pro Prose/Refine
+# libraries (21/7 strategies), replaced here by the complete ones (75 each).
 #
 # SHA-256                                                          file
 # ----------------------------------------------------------------------------------------------
-52ca086f6d3b389a142ed208b2d9353cc3dfd7ebf313805e7739516cc6cc4305  results/modal_waves_final_20260515_154815.json
-fd68d44e94e7e83fb77068a4a0dd0654673ccbc1ff23a9d9b39c481084f38201  strategies/anthropic_sonnet46_default_75.py
-9034fc1f66c62202eff997072e6521894d441a684a156065591c7e7f027e2e77  strategies/anthropic_sonnet46_default_75_noise.py
-f26878cb3a573159642da73e4976c8e7178ee87d19d300831dfc6eb4f91e42c9  strategies/anthropic_sonnet46_prose_75.py
-68dce2bbcb63fac09b30a19d4e722e7c8db56a8dd73a68746009f7b10f81ad42  strategies/anthropic_sonnet46_prose_75_noise.py
-b07a184bc0fa653735723281a6abda61dcd4d225041bf03d8480158302f4f3dc  strategies/anthropic_sonnet46_refine_75.py
-37d14e3b1e5250a55e473fb4db5fc19a547d6ff44e7a9e78b74f7aabe9388fe2  strategies/anthropic_sonnet46_refine_75_noise.py
-8d5169e86995c57a2d474a63cb2ac3a8ab6fecf6660b22f644c37cc59f3780f3  strategies/gemini_25_flash_default_75.py
-117184df7efc2722ab7dd4ad97d2489178a24a63dda51a366bf2cfe54d94dfd7  strategies/gemini_25_flash_default_75_noise.py
-e5d6314cbe31565762547857e2d6469df887f42aa0e12d86214f7dbda6eba38f  strategies/gemini_25_flash_prose_75.py
-66930fb150ed5a8bfec65d11134227ab8ed1c60f3f4f8d0910173178667e2241  strategies/gemini_25_flash_prose_75_noise.py
-bafc38930384f7bcd15f8d83f43c26860bacaa9b4b6931e88b8b220afcad2515  strategies/gemini_25_flash_refine_75.py
-7014953bc7c3f67079ec8a82015d3b1dd414fc033345ede640a99695abcea983  strategies/gemini_25_flash_refine_75_noise.py
-b018ccba99235d443d5f3c071399c50d7c2500edae0c1994a1f704e7ea99444a  strategies/gemini_31_pro_default_75.py
-4b918446b32852d5364e6e4d8302122f212037f331d64744a9bb447967a423a5  strategies/gemini_31_pro_default_75_noise.py
-6611f78b1a4644a38b1a214cd98c931044eb0f520979b43c7b3ba9bc5dba02dc  strategies/gemini_31_pro_prose_75.py
-c22dfe946a95cd926c90127d17d4bb42d8ff13e13cb256bada59164c69588142  strategies/gemini_31_pro_prose_75_noise.py
-c1eb780c9d1c50f1bedd6f3c81e32bfde326743741d1200de5adfbaafa45db24  strategies/gemini_31_pro_refine_75.py
-4f1d31d8c1c4a675fc71f827f9a94c46d8633093236fd670544adb0220b1f1bb  strategies/gemini_31_pro_refine_75_noise.py
-0f8c71c53495da26559b11af9344afb1413566b40fc5b4bc155c1a56e80db5bd  strategies/openai_gpt54mini_default_75.py
-dea4a8ab3c948ab5beddded0758572ddd3b3063e7ad8f5e05e691c73887b35b4  strategies/openai_gpt54mini_default_75_noise.py
-2ec03e35d2f93d2eb37f343dc4eaad2927634a5d6d2fffd406e4e79b43ec8eba  strategies/openai_gpt54mini_prose_75.py
-c034f2ffea36cb5be17d2d17347b6bd119a358c98dff58e1718a98d8a12cfdca  strategies/openai_gpt54mini_prose_75_noise.py
-c37a6fc22ef1fe5d5eb40c7673311c9c6cd07a83737c68ca4b4627d1de5a32ac  strategies/openai_gpt54mini_refine_75.py
-e94af4a08bb30b8464e747b760a846114aa75b2d9fdea02d9062661bd0531239  strategies/openai_gpt54mini_refine_75_noise.py
+# Authoritative n=500 results of Paper 1 v2 (arXiv:2605.29874v2):
+d808f8c7f9837ad7ee01672647b73b14d85240d81b2f249727bcda0f862a089a  phase3/evidence/modal_waves_final_20260613_122828_erratumv2.json
+# Superseded v1 results, kept for provenance (truncated Gemini 3.1 Pro Prose/Refine rows):
+a4fc9a425302186e74f0e84b23c2cc27541bcf1a96eb9f8980d3bf7ed6e5049d  results/modal_waves_final_20260515_154815.json
+# The 24 strategy libraries of Phase 1 (75 strategies each):
+e6b90f162a3f9396e2e56201d935027ae0bd54a8abfe465981d21555a406e43f  strategies/anthropic_sonnet46_default_75.py
+49995032be12e6eb957a23264afe979de6cb411c2cfb79d6f4a790eeaef39e4b  strategies/anthropic_sonnet46_default_75_noise.py
+0dd72d7ce4bbc6a22c08da9bd275239b11af9f675fbbdb222e6cb50efc04b42d  strategies/anthropic_sonnet46_prose_75.py
+c63ffddf308147c1deeff4e18a4017d2ea226080e8bacaa65c2c7e48fc4e1874  strategies/anthropic_sonnet46_prose_75_noise.py
+494d842fa81918d2cc077587eaf9d459c34c1679b079278721c28ef867dbdc03  strategies/anthropic_sonnet46_refine_75.py
+de4321a7111d916ad1a02bdcef6c9d27a28186cd6023da7ed8e08ff7e83131c6  strategies/anthropic_sonnet46_refine_75_noise.py
+832a4f6bf99e75b70199a456fa07860412c02c5bfd52a4eb6876506cf1ca0807  strategies/gemini_25_flash_default_75.py
+30e62257ea8871a7910df93666e184658036eeeb110ff49d85a64182c08b77d0  strategies/gemini_25_flash_default_75_noise.py
+f04f65a9eb242a6a00ed4e9cc437df7daf8b4b7e396c029d405d1a9bbeadbbc4  strategies/gemini_25_flash_prose_75.py
+289af1e760313bd55ceb77869a3a86a47f64068c7095e25c7e8a9dc933ee6875  strategies/gemini_25_flash_prose_75_noise.py
+e4b48ad8eaf060433e2451b5372d53ad329ea587757ac58bf38387e93c2a1bfb  strategies/gemini_25_flash_refine_75.py
+328685243dd3402312175e73675a9d49240dbe9c45838de3077a33e8ac837a09  strategies/gemini_25_flash_refine_75_noise.py
+d6994c3a718046f14d52e5021d8b880d7cb7a9cf63613b82ce39589d1e2714ca  strategies/gemini_31_pro_default_75.py
+6a1c83fab0a79180f99b6b31fe305020356d8e1d78224ee51cb1b7662035af44  strategies/gemini_31_pro_default_75_noise.py
+856eb86243bbb26dddd55bcd4759ee36bd9fcdeaeb21d9712c7bbb7c86ae21e5  strategies/gemini_31_pro_prose_75.py
+94fa2b3004b5937a1b0dbaeabc3d512a7b9e909f3231ffe55dafdb1bb88bc9a8  strategies/gemini_31_pro_prose_75_noise.py
+dc1955a102c5204b29af74036671540edb7fbca114ad9b48abf1560646027ef7  strategies/gemini_31_pro_refine_75.py
+71aaaf2c957b5f427fdc5fbd4afbb6554745a991c1a5cf7ab17bd5a805e22547  strategies/gemini_31_pro_refine_75_noise.py
+ba287b0f677405113f4bbdfc8129c2dfe380f00ed25b70146b8f4a1bbf88adbe  strategies/openai_gpt54mini_default_75.py
+c12deca884cbf12b1c00b4e7cd22d8c3884f238e0787e35484679405d9218ede  strategies/openai_gpt54mini_default_75_noise.py
+f4570a1aa3aa63826c76335e58474e9deb14f867e4491698b8a66006a31e372a  strategies/openai_gpt54mini_prose_75.py
+cde2b7238662fb583f1327fa1380b913e89e9e099e93bd9bf18dc8b189c8cfc4  strategies/openai_gpt54mini_prose_75_noise.py
+5e92db669d5466e15ac18a16c0d2f60b943f58677f14c34c6d038e6b766ed37a  strategies/openai_gpt54mini_refine_75.py
+be7c2712dce947430ce0b144bd964906bd7be5678d628c319831c67621d5ee7a  strategies/openai_gpt54mini_refine_75_noise.py
 #
-# Aggregate SHA-256 over 24 strategy libraries:
-# fdd1a95c6575851d005236f27185c565f555b72265fcba7f522b150133b77aa2
+# Aggregate SHA-256 over the 24 strategy libraries (concatenated in the order above):
+# 44e5079a1582530e105e3239012725b6e9477ddf2c3b3e6078e92024b3515359

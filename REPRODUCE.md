@@ -22,34 +22,50 @@ Confirm you downloaded exactly the artifacts the paper used:
 sha256sum -c <(grep -E '^[0-9a-f]{64}  ' CHECKSUMS.txt)
 ```
 
-(Windows PowerShell: `Get-FileHash results\modal_waves_final_*.json -Algorithm SHA256`
-and compare against the hash in `CHECKSUMS.txt`.)
+(Windows PowerShell: `Get-FileHash phase3\evidence\modal_waves_final_20260613_122828_erratumv2.json -Algorithm SHA256`
+and compare against the hash in `CHECKSUMS.txt`. Any platform, with pytest:
+`python -m pytest tests/test_library_integrity.py -q`.)
 
 If the hashes match, the authoritative n=500 results and the 24 strategy
 libraries are bit-identical to ours.
+
+> **Releases before v3.1.** The manifest shipped in v1.0, v2.0 and v3.0 had been
+> computed on a Windows working copy (CRLF line endings) and did not verify
+> against the downloaded archive. Those three releases also carried the truncated
+> Gemini 3.1 Pro Prose/Refine libraries (21 and 7 strategies instead of 75) and
+> their head-to-head matrices, although Paper 1 v2 reports the regenerated,
+> complete ones; until now the complete libraries were published only in release
+> v1.1-erratum (branch `extension/2025-2026-models`), and the regenerated
+> matrices nowhere. v3.1 corrects all of this. See `ERRATUM_PREREG.md`.
 
 ---
 
 ## Tier 1 — Reproduce every table number (~1 minute, no setup)
 
 `reproduce_tables.py` needs **only the Python standard library** and the
-committed `results/modal_waves_final_*.json`. No conda env, no API keys, no
-cloud, no scipy.
+committed `phase3/evidence/modal_waves_final_20260613_122828_erratumv2.json`
+(the n=500 results of Paper 1 v2). No conda env, no API keys, no cloud, no
+scipy. `results/modal_waves_final_20260515_154815.json` is the superseded v1
+file and is not read.
 
 ```bash
 python reproduce_tables.py
 ```
 
-Expected output (must match the manuscript exactly):
+Expected output (must match the manuscript, arXiv:2605.29874v2, exactly):
 
 - **Table 5** — Moran equilibrium proportions, all 48 conditions
 - **Table 6** — pairwise z-tests: `+7.24, −6.92, −6.61` (all `***`),
   and three `ns` — Holm-Bonferroni thresholds shown
-- **Table 8** — Δnoise: Claude 4.6 = 6, Flash = 15, G3.1 Pro = 9, GPT = 15
+- **Table 8** — Δnoise: Claude 4.6 = 6, Flash = 15, G3.1 Pro = 8, GPT = 15
 - **H4** — cross-study z ≈ 0.87, p ≈ 0.39 → **not significant**
   (H4 is reported as *suggestive, not robustly confirmed* — this is the
   honest verdict; we deliberately do not re-run the predecessor solely to
   resolve it)
+
+The head-to-head tables (payoffs, ICD, diversity) are checked against the
+published values by `PYTHONPATH=src python analyze_h2h_tables.py`, which reads
+`results/*_matrices.txt`.
 
 Or browse the same tables and Figure 2 interactively:
 

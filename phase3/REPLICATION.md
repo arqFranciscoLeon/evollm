@@ -6,6 +6,12 @@ This release adds the completed Phase 3 record to the frozen protocol commit
 The frozen commit remains unchanged; everything added afterwards is in later
 commits and is identifiable with `git diff --stat 18cb417..v3.0-phase3`.
 
+**Release v3.1** leaves the Phase 3 record as it was in v3.0-phase3. It corrects
+files outside `phase3/` (the truncated Gemini 3.1 Pro Prose/Refine libraries in
+`strategies/`, their matrices and the integrity manifest; see the top-level
+`README.md`). The Phase 3 analyses never read those files: they use the
+archived copies in `phase3/inputs/archived/`, which were complete.
+
 ## Contents
 
 | Path | Content | Status |
@@ -46,4 +52,7 @@ Documented in `phase3/posthoc_v1/README.md`. Each script refuses to overwrite it
 
 ## 4. Tests
 
-`python -m pytest phase3/tests -q` (135 tests at this release).
+`python -m pytest phase3/tests -q` (135 tests at this release). From v3.1,
+`python -m pytest tests/test_library_integrity.py -q` (50 tests, standard
+library only) checks that every published library holds 75 strategies and that
+`CHECKSUMS.txt` matches the files.

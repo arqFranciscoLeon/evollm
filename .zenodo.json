@@ -1,8 +1,8 @@
 {
-    "title": "EvoLLM v3.0 — Phase 3 registered mixed-model tournament: receipts, analyses and post hoc audit",
+    "title": "EvoLLM v3.1 — Phase 3 registered mixed-model tournament and corrected Phase 1 libraries",
     "upload_type": "software",
     "access_right": "open",
-    "version": "v3.0-phase3",
+    "version": "v3.1",
     "language": "eng",
     "license": {
         "id": "MIT"
@@ -20,7 +20,7 @@
             "type": "Other"
         }
     ],
-    "description": "<p>Replication package for Phase 3 of the EvoLLM project: a tournament between 572 strategy identities written by eight large language models (iterated prisoner's dilemma, 1,000 rounds, no noise), registered on OSF (https://osf.io/2nzdh) before execution. It contains the frozen protocol commit 18cb41744f3f1e66fe711aad09697980476c2498, the 665 confirmatory batch receipts (166,172 computed encounters, 2,622,048 scenario-level records, no errors), the registered H7 analysis and its outputs, the eligibility and conversion-fidelity record, and post hoc analyses that are explicitly not preregistered (behavioural characterisation against a probe panel, re-examination of the 1,800 historical Phase 1/2 programs, decomposition of H7). See phase3/REPLICATION.md.</p><p>The repository is a fork of willis-richard/evollm (Willis et al., arXiv:2501.16173). Earlier versions of this record contain the Phase 1 (arXiv:2605.29874) and Phase 2 (arXiv:2608.10262) replication packages.</p>",
+    "description": "<p>Replication package for Phase 3 of the EvoLLM project: a tournament between 572 strategy identities written by eight large language models (iterated prisoner's dilemma, 1,000 rounds, no noise), registered on OSF (https://osf.io/2nzdh) before execution. It contains the frozen protocol commit 18cb41744f3f1e66fe711aad09697980476c2498, the 665 confirmatory batch receipts (166,172 computed encounters, 2,622,048 scenario-level records, no errors), the registered H7 analysis and its outputs, the eligibility and conversion-fidelity record, and post hoc analyses that are explicitly not preregistered (behavioural characterisation against a probe panel, re-examination of the 1,800 historical Phase 1/2 programs, decomposition of H7). See phase3/REPLICATION.md.</p><p>Version 3.1 corrects the package outside the Phase 3 record. Versions 1.0, 2.0 and 3.0 carried truncated Gemini 3.1 Pro Prose/Refine strategy libraries (21 and 7 strategies instead of 75) and an integrity manifest that did not verify against the archive. This version holds the complete libraries reported in arXiv:2605.29874v2, their regenerated head-to-head matrices, the erratum protocol (ERRATUM_PREREG.md), a regenerated CHECKSUMS.txt and Amendment D of PHASE2_PREREG.md. The Phase 3 record is unchanged.</p><p>The repository is a fork of willis-richard/evollm (Willis et al., arXiv:2501.16173). Earlier versions of this record contain the Phase 1 (arXiv:2605.29874) and Phase 2 (arXiv:2608.10262) replication packages.</p>",
     "keywords": [
         "large language models",
         "iterated prisoner's dilemma",

@@ -10,7 +10,12 @@ Run from the repository root (no API keys, no cloud, no scipy):
     python reproduce_tables.py
 
 Data source (committed, relative path):
-    results/modal_waves_final_*.json   <- authoritative n=500 results
+    phase3/evidence/modal_waves_final_20260613_122828_erratumv2.json
+        <- authoritative n=500 results of Paper 1 v2 (arXiv:2605.29874v2)
+
+results/modal_waves_final_20260515_154815.json is the superseded v1 file: its
+Gemini 3.1 Pro Prose/Refine rows came from truncated libraries (21/7 of 75
+strategies). It is kept for provenance and is NOT read here.
 
 The n=100 files in results/*_moran.csv are a SUPERSEDED pilot and are
 NOT used here. Every figure printed below appears in the manuscript;
@@ -73,7 +78,12 @@ CHINESE_LABS = ["DeepSeek V4 Pro", "Qwen3-Max", "Kimi K2.5", "GLM-5.1"]
 # Phase 1 Western cooperative-plurality rate — used by H5 only as a
 # PUBLISHED external baseline (different, per-provider converter), i.e. a
 # literature contrast, NOT a controlled comparison (see amendment).
-PHASE1_PLURALITY = (9, 12)
+# ERRATUM_PREREG.md §2.6 fixed, before either number was known, that H5 uses
+# the corrected Phase 1 count if it differs from 9/12. It does (10/12 in
+# Paper 1 v2), so the corrected baseline governs (PHASE2_PREREG Amendment D).
+# The v1 baseline is still printed because Paper 2 v1 reported it.
+PHASE1_PLURALITY = (10, 12)
+PHASE1_PLURALITY_V1 = (9, 12)
 
 
 def load_n500(path=None):
@@ -84,7 +94,11 @@ def load_n500(path=None):
     models = sorted({algo.rsplit("_", 2)[0] for algo, _, _ in PAPER_ALGOS})
     checked = load_checked(path, models)
     d = {(algo, "".join(map(str, pop))): row for (algo, pop), row in checked.items()}
-    return d, path.name
+    try:
+        shown = path.resolve().relative_to(HERE).as_posix()
+    except ValueError:
+        shown = str(path)
+    return d, shown
 
 
 def z_test(x1, x2, n1=N, n2=N):
@@ -182,6 +196,10 @@ def phase2_section(d2, src2):
         z, p = z_test(coop_pluralities, w_k, n1=counted, n2=w_t)
         print(f"\n  Chinese: {coop_pluralities}/{counted} cooperative-"
               f"plurality   vs   published Phase-1 Western {w_k}/{w_t}")
+        v1_k, v1_t = PHASE1_PLURALITY_V1
+        z1, p1 = z_test(coop_pluralities, v1_k, n1=counted, n2=v1_t)
+        print(f"  (Paper 2 v1 used the uncorrected Phase-1 count "
+              f"{v1_k}/{v1_t}: z = {z1:+.2f}, p = {p1:.3f}.)")
         print(f"  Two-proportion z = {z:+.2f}, p = {p:.3f}  (DESCRIPTIVE:")
         print("  literature contrast vs a baseline made with a different,")
         print("  per-provider converter — NOT a controlled comparison.)")
@@ -271,7 +289,7 @@ def phase2_section(d2, src2):
 
 def main():
     d, src = load_n500()
-    print(f"Authoritative source: results/{src}  (n={N} per condition)\n")
+    print(f"Authoritative source: {src}  (n={N} per condition)\n")
 
     def rec(algo, pop, noise=False):
         return d.get((algo + ("_noise" if noise else ""), pop), {})
@@ -373,8 +391,8 @@ def main():
 
     print("\nPhase 1 source coverage and count checks passed. "
           "Manuscript agreement requires a separate comparison. "
-          "Phase 2's 9/12 comparison retains its historical v1 baseline; "
-          "Phase 1 v2 reports 10/12.")
+          "H5 uses the corrected Phase 1 v2 baseline (10/12); the 9/12 "
+          "of Phase 1 v1 is shown for the record.")
 
 
 if __name__ == "__main__":

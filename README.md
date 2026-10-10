@@ -43,6 +43,20 @@ This repository accompanies the paper "Will Systems of LLM Agents Lead to Cooper
 > pre-registration **[`PHASE3_PREREG.md`](./PHASE3_PREREG.md)** is kept for the
 > record; the registered protocol is `phase3/PHASE3_PROTOCOL_v1.md`.
 
+> **Release v3.1 — corrected package (October 2026).**
+> Releases v1.0, v2.0 and v3.0 of this branch carried truncated Gemini 3.1 Pro
+> Prose/Refine libraries (21 and 7 strategies instead of 75) under `strategies/`,
+> with the matching head-to-head matrices, and an integrity manifest that did
+> not verify against the downloaded archive. The complete libraries behind
+> Paper 1 v2 ([arXiv:2605.29874v2](https://arxiv.org/abs/2605.29874v2)) had been
+> published only in release v1.1-erratum, on another branch. v3.1 brings them
+> here together with their regenerated matrices, the erratum protocol
+> ([`ERRATUM_PREREG.md`](./ERRATUM_PREREG.md)), a regenerated
+> [`CHECKSUMS.txt`](./CHECKSUMS.txt) and Amendment D of
+> [`PHASE2_PREREG.md`](./PHASE2_PREREG.md). Nothing under `phase3/` changes
+> except the release note in `phase3/REPLICATION.md`: the Phase 3 analyses read
+> their own archived copies of the libraries, which were already complete.
+
 ---
 
 This project is being extended to multi-player games: public goods game, collective risk dilemma and a common pool resource / fisheries game, in my other repo [emergent_llm](github.com/willis-richard/emergent_llm).

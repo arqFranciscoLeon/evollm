@@ -107,6 +107,35 @@ Documents two facts established by measure-first probes during generation.
   ~$2 of probes/verification = **$39.90 total** consumed). All 24
   libraries (4 labs × 3 prompts × {clean, noise}) committed.
 
+### Amendment 2026-10-10 (D) — H5 baseline corrected to the Phase 1 v2 count
+
+Made **after** the Phase 2 results and after Paper 2 v1 (arXiv:2608.10262,
+2026-08-10). It applies, late, a rule that was fixed before either number
+was known; it does not introduce a new analysis choice.
+
+- **The rule.** `ERRATUM_PREREG.md` §2.6 (commit `f37b0f6`, 2026-06-10,
+  before the Gemini 3.1 Pro libraries were regenerated) states that H5
+  contrasts against the published Phase 1 Western cooperative-plurality
+  count, and that if the corrected count differs from 9/12, H5 uses the
+  corrected count, to be documented here as Amendment D.
+- **What happened.** The corrected count is 10/12 (Paper 1 v2,
+  arXiv:2605.29874v2, 2026-06-13). Paper 2 v1 nevertheless reported H5
+  against 9/12, and this amendment was not written at the time. That was
+  an omission.
+- **Corrected H5.** Chinese 6/12 vs Western 10/12: two-proportion
+  z = −1.73, p = 0.083 (v1 reported 6/12 vs 9/12: z = −1.26, p = 0.206).
+  The contrast remains descriptive (a literature baseline produced under a
+  different, per-provider converter; 12 combinations per side) and remains
+  non-significant at α = 0.05. The verdict wording is unchanged; the gap is
+  larger than v1 stated.
+- **reproduce_tables.py:** `PHASE1_PLURALITY` is now `(10, 12)`; the v1
+  figure is still printed for the record.
+- **Related correction, not a protocol change.** In the converter-robustness
+  re-run, Paper 2 v1 counted 9/12 cooperative pluralities. One of those
+  (`qwen3max_default_75_robust`: 4/248/248) is an exact tie between
+  Cooperative and Neutral. The strict count is 8 cooperative, 3 neutral and
+  1 tie. Paper 2 v2 reports it that way.
+
 ## 2. The confound fix — **Option A (confirmed)**
 
 The independent variable is each model's **strategy-generation**

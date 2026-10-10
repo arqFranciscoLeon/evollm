@@ -1,6 +1,10 @@
 # Extension: Cross-Provider Benchmark with 2025–2026 Frontier Models (n=500)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20248615.svg)](https://doi.org/10.5281/zenodo.20248615)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20248614.svg)](https://doi.org/10.5281/zenodo.20248614)
+
+The badge is the concept DOI and always resolves to the latest release. Paper 1
+cites the version DOI of v1.0 (10.5281/zenodo.20248615), whose archive holds
+the truncated Gemini 3.1 Pro libraries described in the erratum note below.
 
 This is the **code and replication package** for the paper:
 
@@ -34,13 +38,26 @@ Three prompt styles (Default, Prose, Self-Refine) × four population regimes
 
 ## Hypotheses (pre-registered)
 
-- **H1** Cooperative bias persists — *Confirmed within the tested library* (9/12).
+- **H1** Cooperative bias persists — *Confirmed within the tested library*
+  (10/12 cooperative pluralities at 4:4:4 without noise; v1 reported 9/12, see
+  the erratum note below).
 - **H2** Aggressive capability parity — *Partially supported*.
 - **H3** Cross-provider divergence — *Confirmed* (z up to 17.1, Holm-Bonferroni).
 - **H4** Noise robustness improves — *Suggestive, not robustly confirmed*
   (cross-study comparison to the n=100 predecessor is not significant once the
   baseline's sampling error is propagated; we deliberately do **not** re-run
   the predecessor solely to resolve H4 — that would be result-driven analysis).
+
+> **Erratum (Paper 1 v2, arXiv:2605.29874v2).** In v1 the Gemini 3.1 Pro Prose
+> and Refine libraries were truncated (21 and 7 strategies instead of 75). The
+> four libraries were regenerated in full under the protocol fixed beforehand
+> in [`ERRATUM_PREREG.md`](./ERRATUM_PREREG.md), and their tournaments and the
+> eight affected Moran conditions were re-run at n=500. The cooperative-plurality
+> count went from 9/12 to 10/12; no hypothesis verdict changed. From release
+> v3.1 on, `strategies/`, `results/gemini_31_pro_{prose,refine}_75*_matrices.txt`
+> and `CHECKSUMS.txt` hold the complete libraries and their regenerated
+> matrices. Earlier releases of this branch (v1.0, v2.0, v3.0) still carried the
+> truncated files.
 
 ---
 
@@ -82,9 +99,12 @@ PYTHONPATH=src python src/evollm/moran_process.py \
 
 ### 4. Authoritative results
 
-`results/modal_waves_final_20260515_154815.json` is the single source of truth
-for every Moran number in the paper (48 conditions × 500 iterations; integer
-win counts that sum to 500 plus rounded percentages). The n=100 files in
+`phase3/evidence/modal_waves_final_20260613_122828_erratumv2.json` is the single
+source of truth for every Moran number in the paper as of v2 (48 conditions ×
+500 iterations; integer win counts that sum to 500 plus rounded percentages).
+`results/modal_waves_final_20260515_154815.json` is the v1 file: 40 of its 48
+rows are identical, and the eight Gemini 3.1 Pro Prose/Refine rows come from the
+truncated libraries. It is kept for provenance. The n=100 files in
 `results/*_moran.csv` are a **superseded pilot** retained only for provenance.
 
 ---
@@ -120,7 +140,9 @@ Every table is downloadable as CSV. The exact paper numbers also reproduce via
 | `modal_moran_waves.py` | Wave-based n=500 cloud harness (checkpointed) |
 | `modal_moran_batched.py` | Earlier batched harness (kept for provenance) |
 | `gui.py` | Streamlit viewer incl. the *Vista Paper* tab |
-| `results/modal_waves_final_*.json` | **Authoritative n=500 results** |
+| `phase3/evidence/modal_waves_final_20260613_122828_erratumv2.json` | **Authoritative n=500 results (Paper 1 v2)** |
+| `results/modal_waves_final_20260515_154815.json` | Superseded v1 results (kept for provenance) |
+| `ERRATUM_PREREG.md` | Protocol of the Gemini 3.1 Pro regeneration, fixed before it ran |
 | `.env.example` | Template for provider API keys (real `.env` git-ignored) |
 
 ## Citation

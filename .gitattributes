@@ -1,1 +1,5 @@
 phase3/** -text whitespace=cr-at-eol
+# Files listed in CHECKSUMS.txt: check out byte-exact on every platform, so
+# that the manifest verifies on a Windows clone as it does on the archive.
+strategies/*.py -text
+results/*.json -text
