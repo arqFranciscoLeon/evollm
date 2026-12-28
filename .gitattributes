@@ -3,3 +3,5 @@ phase3/** -text whitespace=cr-at-eol
 # that the manifest verifies on a Windows clone as it does on the archive.
 strategies/*.py -text
 results/*.json -text
+# Its registered hash (phase3/inputs/*_requests_*.json) was taken on CRLF bytes.
+src/evollm/prompts.py text eol=crlf
